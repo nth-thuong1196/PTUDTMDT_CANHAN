@@ -1,0 +1,60 @@
+
+@model _31241026283_NguyenThiHoaiThuong.Models.ShippingDetail
+
+@{
+    ViewBag.Title = "Checkout";
+}
+
+<div class="container py-3">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-white py-3 border-bottom text-center">
+            <h4 class="mb-1 fw-bold" style="color: var(--deep-blue);">📦 Check out now</h4>
+            <p class="text-muted small mb-0">Please enter your shipping details to complete the order</p>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold">Họ và tên</label>
+                    <input asp-for="Name" class="form-control rounded-3" placeholder="Nhập họ và tên..." />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email nhận hóa đơn</label>
+                    <input asp-for="Email" class="form-control rounded-3" placeholder="example@gmail.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label fw-semibold">Địa chỉ giao hàng</label>
+                    <input asp-for="Address" class="form-control rounded-3" placeholder="Số nhà, đường, quận/huyện..." />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Mobile" class="form-label fw-semibold">Số điện thoại</label>
+                    <input asp-for="Mobile" class="form-control rounded-3" placeholder="090..." />
+                    <span asp-validation-for="Mobile" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary py-2 fw-semibold rounded-pill shadow-sm">
+                        Hoàn thành đặt hàng
+                    </button>
+                    <a class="btn btn-outline-secondary py-2 rounded-pill" asp-action="AddToCart">
+                        ← Quay lại giỏ hàng
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

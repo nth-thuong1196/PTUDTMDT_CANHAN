@@ -1,0 +1,52 @@
+@model _31241026283_NguyenThiHoaiThuong.Models.Movie
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden mx-auto" style="max-width: 850px;">
+        <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold" style="color: var(--deep-blue);">Movie Details</h4>
+            @if (!string.IsNullOrEmpty(Model.GenreObj?.Name))
+            {
+                <span class="badge bg-primary px-3 py-2 rounded-pill">@Model.GenreObj.Name</span>
+            }
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-5 text-center">
+                    <img src="@Model.PicturePath"
+                         class="img-fluid rounded-3 shadow"
+                         style="max-height: 400px; width: 100%; object-fit: cover;"
+                         alt="@Model.Title"
+                         onerror="this.src='/images/no-image.jpg';" />
+                </div>
+                <div class="col-md-7">
+                    <h3 class="fw-bold mb-3" style="color: var(--deep-blue);">@Model.Title</h3>
+                    <p class="text-muted mb-2"><strong>Rated:</strong> <span class="badge bg-danger">@Model.Rated</span></p>
+                    <p class="text-muted mb-2"><strong>Release Date:</strong> @Model.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                    <p class="text-muted mb-2"><strong>Genre:</strong> @Model.GenreObj?.Name</p>
+                    <p class="mb-3">
+                        <strong class="text-muted">Price:</strong>
+                        <span class="fs-4 fw-bold text-warning ms-2">@Model.Price.ToString("N0") VNĐ</span>
+                    </p>
+                    <hr />
+                    <p class="mb-1"><strong>Summary:</strong></p>
+                    <p class="text-secondary">@Model.Summary</p>
+
+                    <div class="mt-4 pt-2 d-flex gap-2 align-items-center flex-wrap">
+                        <a class="btn btn-primary px-4 fw-semibold shadow-sm" asp-action="AddToCart" asp-route-id="@Model.ID">
+                            Mua
+                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a class="btn btn-warning px-3 fw-semibold" asp-action="Edit" asp-route-id="@Model.ID">Edit</a>
+                        }
+                        <a class="btn btn-outline-secondary px-3" asp-action="Index">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

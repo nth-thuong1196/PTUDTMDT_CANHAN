@@ -1,0 +1,262 @@
+﻿@model _31241026283_NguyenThiHoaiThuong.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ - CineNest";
+}
+
+<!-- 1. HERO BANNER -->
+<section class="hero-banner mb-5 text-white position-relative rounded-4 overflow-hidden shadow">
+    <div class="hero-content text-center py-5 px-3">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-semibold mb-3 fs-6">
+            🍿 Chào mừng đến với CineNest
+        </span>
+        <h1 class="display-4 fw-bold mb-3 text-white" style="color: #ffffff !important;">Thế Giới Điện Ảnh Tuyệt Đỉnh</h1>
+        <p class="lead mb-4 mx-auto text-light" style="max-width: 650px;">
+            Khám phá hàng loạt tựa phim bom tấn được đánh giá cao, cập nhật liên tục với chất lượng hình ảnh sống động và trải nghiệm đặt vé nhanh chóng, tiện lợi.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#featured" class="btn btn-primary px-4 py-2 rounded-pill fw-semibold shadow-sm">
+                ⭐ Phim Nổi Bật
+            </a>
+            <a asp-controller="Movies" asp-action="Index" class="btn btn-outline-light px-4 py-2 rounded-pill fw-semibold">
+                🎬 Khám Phá Kho Phim
+            </a>
+            <a href="#genres" class="btn btn-light px-4 py-2 rounded-pill fw-semibold text-dark">
+                🏷️ Thể Loại Phim
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 2. PHIM NỔI BẬT (TOP RATED - 4-6 PHIM) -->
+<section id="featured" class="mb-5 pt-3">
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-2">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: var(--deep-blue);">⭐ Phim Nổi Bật</h3>
+            <p class="text-muted small mb-0">Các tác phẩm có điểm đánh giá cao nhất do khán giả bình chọn</p>
+        </div>
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+            Xem tất cả →
+        </a>
+    </div>
+
+    @if (Model.FeaturedMovies != null && Model.FeaturedMovies.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.FeaturedMovies)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="card movie-card h-100 shadow-sm border-0">
+                        <div class="movie-poster-box">
+                            <img src="@item.PicturePath"
+                                 class="movie-poster"
+                                 alt="@item.Title"
+                                 onerror="this.src='/images/no-image.jpg';" />
+
+                            @if (!string.IsNullOrEmpty(item.GenreObj?.Name))
+                            {
+                                <span class="badge movie-genre-badge position-absolute top-0 end-0 m-2">
+                                    @item.GenreObj.Name
+                                </span>
+                            }
+
+                            <span class="badge movie-rated-badge position-absolute top-0 start-0 m-2">
+                                ⭐ @item.Rated
+                            </span>
+                        </div>
+
+                        <div class="movie-card-body">
+                            <h5 class="movie-title" title="@item.Title">
+                                @item.Title
+                            </h5>
+
+                            <div class="movie-meta">
+                                <span>📅 @item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                            </div>
+
+                            <div class="my-1">
+                                <span class="movie-price-tag">
+                                    @item.Price.ToString("N0") VNĐ
+                                </span>
+                            </div>
+
+                            <p class="movie-summary-text" title="@item.Summary">
+                                @item.Summary
+                            </p>
+
+                            <div class="movie-card-actions">
+                                <a class="btn btn-buy-movie w-100 mb-2"
+                                   asp-controller="Movies"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.ID">
+                                    Mua
+                                </a>
+
+                                <div class="d-flex justify-content-center gap-1 movie-actions-group">
+                                    <a class="btn btn-outline-info flex-fill"
+                                       asp-controller="Movies"
+                                       asp-action="Details"
+                                       asp-route-id="@item.ID">
+                                        Details
+                                    </a>
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a class="btn btn-outline-warning flex-fill"
+                                           asp-controller="Movies"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.ID">
+                                            Edit
+                                        </a>
+
+                                        <a class="btn btn-outline-danger flex-fill"
+                                           asp-controller="Movies"
+                                           asp-action="Delete"
+                                           asp-route-id="@item.ID">
+                                            Delete
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center py-4">Chưa có phim nổi bật.</p>
+    }
+</section>
+
+<!-- 3. THỂ LOẠI (DANH MỤC PHIM ĐỂ LỌC) -->
+<section id="genres" class="mb-5 pt-3">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold mb-1" style="color: var(--deep-blue);">🏷️ Khám Phá Thể Loại</h3>
+        <p class="text-muted small">Lựa chọn bộ phim theo phong cách yêu thích của bạn</p>
+    </div>
+
+    @if (Model.Genres != null && Model.Genres.Any())
+    {
+        <div class="row g-3 justify-content-center">
+            @foreach (var genre in Model.Genres)
+            {
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                    <a asp-controller="Movies" asp-action="Index" asp-route-genreId="@genre.ID"
+                       class="genre-card text-decoration-none d-block p-3 text-center rounded-4 shadow-sm border">
+                        <div class="genre-icon mb-2 fs-3">🎬</div>
+                        <div class="fw-bold text-dark text-truncate">@genre.Name</div>
+                        <small class="text-muted">Xem phim →</small>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center py-4">Chưa có thể loại nào.</p>
+    }
+</section>
+
+<!-- 4. PHIM MỚI CẬP NHẬT -->
+<section id="latest" class="mb-5 pt-3">
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-2">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: var(--deep-blue);">🔥 Phim Mới Cập Nhật</h3>
+            <p class="text-muted small mb-0">Những siêu phẩm điện ảnh vừa ra mắt</p>
+        </div>
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+            Xem tất cả →
+        </a>
+    </div>
+
+    @if (Model.LatestMovies != null && Model.LatestMovies.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.LatestMovies)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                    <div class="card movie-card h-100 shadow-sm border-0">
+                        <div class="movie-poster-box">
+                            <img src="@item.PicturePath"
+                                 class="movie-poster"
+                                 alt="@item.Title"
+                                 onerror="this.src='/images/no-image.jpg';" />
+
+                            @if (!string.IsNullOrEmpty(item.GenreObj?.Name))
+                            {
+                                <span class="badge movie-genre-badge position-absolute top-0 end-0 m-2">
+                                    @item.GenreObj.Name
+                                </span>
+                            }
+
+                            <span class="badge movie-new-badge position-absolute top-0 start-0 m-2">
+                                🆕 Mới
+                            </span>
+                        </div>
+
+                        <div class="movie-card-body">
+                            <h5 class="movie-title" title="@item.Title">
+                                @item.Title
+                            </h5>
+
+                            <div class="movie-meta">
+                                <span>📅 @item.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                            </div>
+
+                            <div class="my-1">
+                                <span class="movie-price-tag">
+                                    @item.Price.ToString("N0") VNĐ
+                                </span>
+                            </div>
+
+                            <p class="movie-summary-text" title="@item.Summary">
+                                @item.Summary
+                            </p>
+
+                            <div class="movie-card-actions">
+                                <a class="btn btn-buy-movie w-100 mb-2"
+                                   asp-controller="Movies"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.ID">
+                                    Mua
+                                </a>
+
+                                <div class="d-flex justify-content-center gap-1 movie-actions-group">
+                                    <a class="btn btn-outline-info flex-fill"
+                                       asp-controller="Movies"
+                                       asp-action="Details"
+                                       asp-route-id="@item.ID">
+                                        Details
+                                    </a>
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a class="btn btn-outline-warning flex-fill"
+                                           asp-controller="Movies"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.ID">
+                                            Edit
+                                        </a>
+
+                                        <a class="btn btn-outline-danger flex-fill"
+                                           asp-controller="Movies"
+                                           asp-action="Delete"
+                                           asp-route-id="@item.ID">
+                                            Delete
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center py-4">Chưa có phim mới cập nhật.</p>
+    }
+</section>

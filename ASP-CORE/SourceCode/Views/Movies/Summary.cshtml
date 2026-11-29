@@ -1,0 +1,21 @@
+@model _31241026283_NguyenThiHoaiThuong.Models.HoaDon
+
+@{
+    var itemCount = Model?.ChiTietHoaDons?.Sum(x => x.SoLuong) ?? 0;
+    var total = Model?.TongTien ?? 0;
+}
+
+<div class="d-flex align-items-center my-2 my-lg-0 ms-lg-2">
+    <a class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 shadow-sm"
+       asp-controller="Movies"
+       asp-action="AddToCart"
+       title="Giỏ hàng">
+        <span>🛒</span>
+        <span class="d-none d-sm-inline">Giỏ hàng:</span>
+        <span class="badge bg-primary text-white rounded-pill">@itemCount</span>
+        @if (itemCount > 0)
+        {
+            <span class="fw-bold text-dark small d-none d-md-inline">@total.ToString("N0") đ</span>
+        }
+    </a>
+</div>

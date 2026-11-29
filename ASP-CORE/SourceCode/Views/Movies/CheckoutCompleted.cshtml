@@ -1,0 +1,21 @@
+@{
+    ViewBag.Title = "Order Submitted";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden mx-auto text-center p-4 p-md-5" style="max-width: 550px;">
+        <div class="mb-3">
+            <span style="font-size: 3.5rem;">🎉</span>
+        </div>
+        <h3 class="fw-bold mb-2" style="color: var(--deep-blue);">Thank you!</h3>
+        <p class="text-muted mb-4">
+            Your order has been submitted successfully.<br />
+            An invoice confirmation email has been sent. We'll ship your goods as soon as possible!
+        </p>
+        <div>
+            <a class="btn btn-primary px-4 py-2 rounded-pill fw-semibold shadow-sm" asp-action="Index">
+                ← Back to Movies
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+# File cấu hình thật chứa mật khẩu CSDL
+appsettings.json
+appsettings.Production.json
+
+# Thư mục build và publish (KHÔNG ĐƯỢC ĐƯA LÊN GITHUB)
+bin/
+obj/
+publish/
+publish_*/
+*.zip
+
+# File cơ sở dữ liệu cục bộ / file tạm
+*.db
+*.db-journal
+.vs/
+.vscode/

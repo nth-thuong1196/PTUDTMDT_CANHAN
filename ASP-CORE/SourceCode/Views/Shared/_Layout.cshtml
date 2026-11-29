@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CineNest</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_31241026283_NguyenThiHoaiThuong.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="snowfall" aria-hidden="true">
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❅</span>
+    </div>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" asp-area="" asp-controller="Home"
+                   asp-action="Index">
+                    <span class="brand-logo fs-3">🎬</span>
+                    <span class="fw-bold" style="letter-spacing: -0.5px; font-size: 1.35rem; color: var(--deep-blue);">CineNest</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Movies" asp-action="Index">Movie</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Genres" asp-action="Index">Genres</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="genres">Genres</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer pt-4 pb-3">
+        <div class="container">
+            <div class="row g-4 text-start mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="fs-3">🎬</span>
+                        <h4 class="fw-bold mb-0" style="color: var(--deep-blue);">CineNest</h4>
+                    </div>
+                    <p class="small text-muted mb-2">
+                        Nền tảng mua sắm vé và xem phim trực tuyến hàng đầu. Trải nghiệm điện ảnh đỉnh cao, cập nhật phim mới liên tục mỗi ngày.
+                    </p>
+                    <div class="footer-flowers">✿ ❀ ✿ ❀ ✿</div>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-uppercase mb-3" style="color: var(--deep-blue);">Điều hướng</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><a class="text-decoration-none text-muted" asp-controller="Home" asp-action="Index">Trang chủ (Home)</a></li>
+                        <li class="mb-2"><a class="text-decoration-none text-muted" asp-controller="Movies" asp-action="Index">Kho phim (Movie)</a></li>
+                        <li class="mb-2"><a class="text-decoration-none text-muted" asp-controller="Home" asp-action="Index" asp-fragment="genres">Thể loại (Genres)</a></li>
+                        <li class="mb-2"><a class="text-decoration-none text-muted" asp-controller="Movies" asp-action="AddToCart">Giỏ hàng (Cart)</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-uppercase mb-3" style="color: var(--deep-blue);">Thông tin liên hệ</h6>
+                    <ul class="list-unstyled small text-muted mb-0">
+                        <li class="mb-2">📧 Email: <a class="text-decoration-none text-muted" href="mailto:hoaithuong1182006@gmail.com">hoaithuong1182006@gmail.com</a></li>
+                        <li class="mb-2">📍 Đại học Kinh tế TP. Hồ Chí Minh (UEH)</li>
+                        <li class="mb-2">👩‍💻 SV: <strong>Nguyễn Thị Hoài Thương</strong></li>
+                        <li class="mb-2">🆔 MSSV: <strong>31241026283</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-top pt-3 text-center">
+                <p class="mb-1 text-muted small">
+                    &copy; @DateTime.Now.Year – <strong>CineNest</strong> – 31241026283 – Nguyễn Thị Hoài Thương
+                </p>
+                <div class="footer-caption">
+                    made with love under the winter sky
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
